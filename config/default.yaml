@@ -1,0 +1,43 @@
+# Default config for YOLO-from-scratch — Pascal VOC (full), Colab A100-friendly
+
+model:
+  backbone: resnet18
+  num_classes: 20     # Pascal VOC
+  anchor_scales: [[32, 64], [64, 128], [128, 256]]
+  fpn_channels: 256
+
+data:
+  dataset: voc         # voc | coco | synthetic
+  voc_root: null         # set to ./data/voc for Pascal VOC (downloads on first run)
+  coco_root: null
+  train_ann: annotations/instances_train2017.json
+  val_ann: annotations/instances_val2017.json
+  img_size: 416
+  batch_size: 16
+  num_workers: 4
+  use_voc_2012: true   # train on VOC2007 trainval + VOC2012 trainval
+  download: true
+  augmentation:
+    hflip: 0.5
+    color_jitter: true
+    mosaic: true
+
+train:
+  epochs: 100
+  lr: 0.001
+  weight_decay: 0.0005
+  lr_scheduler: cosine
+  checkpoint_dir: checkpoints
+  log_interval: 50
+  val_interval: 5
+
+loss:
+  bbox_loss: giou      # iou / giou / diou
+  cls_weight: 1.0
+  obj_weight: 1.0
+  reg_weight: 5.0
+
+inference:
+  conf_threshold: 0.25
+  nms_threshold: 0.45
+  max_detections: 100
